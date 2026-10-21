@@ -76,7 +76,7 @@ var forceNames = map[string]Unit{
 		forceFamily,
 		"pdl", "poundal", "poundals",
 		"an Absolute English measure of force introduced in 1877." +
-			" The force required to accellerate one pound of mass by" +
+			" The force required to accelerate one pound of mass by" +
 			" one foot per second squared.",
 		[]Tag{TagHist},
 		map[string]string{

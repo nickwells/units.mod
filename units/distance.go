@@ -23,6 +23,21 @@ var distanceNames = map[string]Unit{
 			" of the distance from the equator to the" +
 			" North Pole along a great circle passing through Paris." +
 			"\n\n" +
+			" Note that this is derived in a similar way to the" +
+			" nautical mile which was taken to be one minute of arc" +
+			" of a great circle. In the revolutionary French system" +
+			" a circle was taken to have 400 degrees each of 100" +
+			" minutes. This gave a kilometre as the length of a great circle" +
+			" divided by 400 times 100 and a metre was a thousandth" +
+			" of that or one forty millionth of the whole circle or" +
+			" one ten millionth of the quarter circle from the pole" +
+			" to the equator." +
+			" This means that 360x60 nautical miles" +
+			" equals 400x100 kilometres;" +
+			" the conversion is, sadly but inevitably, not exact due to" +
+			" differing measures of the" +
+			" length of a great circle but it is close." +
+			"\n\n" +
 			"Since 2019 it has been" +
 			" defined in terms of the speed of light meaning" +
 			" that the metre is measured in terms of the" +
@@ -489,6 +504,8 @@ var distanceNames = map[string]Unit{
 			"miles":         "plural",
 			"statute mile":  "alternative",
 			"statute miles": "alternative, plural",
+			"English mile":  "alternative (Norway and Sweden)",
+			"English miles": "alternative (Norway and Sweden), plural",
 		},
 		"", "",
 	},
@@ -502,6 +519,39 @@ var distanceNames = map[string]Unit{
 			"metric-miles": "plural",
 			"metric mile":  "unhyphenated",
 			"metric miles": "unhyphenated, plural",
+		},
+		"", "",
+	},
+	"scandinavian-mile": {
+		0, 0, 10000,
+		distanceFamily,
+		"mil", "scandinavian mile", "scandinavian miles",
+		"a unit in common use in Norway and Sweden" +
+			" (and to a lesser extent in Finland)." +
+			"\n\n" +
+			"Since 1875 in Norway and 1889 in Sweden" +
+			" (following a ten year transition period)" +
+			" the Scandinavian mile was defined to be 10 kilometres." +
+			" Before that, from 1649, the Swedish government made the" +
+			" Uppland mile the official Swedish mile; it had a length of" +
+			" 10688.54 metres. Prior to that there were a number of" +
+			" 'county miles' (landskapsmil in Swedish)" +
+			" in use which ranged in length between" +
+			" seven and fourteen kilometres." +
+			" Finland made the transition in 1887 when the Russian" +
+			" empire introduced the metric system. Before that the" +
+			" Finnish mile was around 6 kilometres.",
+		[]Tag{TagMetric, TagColloquial},
+		map[string]string{
+			"mil":                "Norway and Sweden",
+			"peninkulma":         "Finland",
+			"scandinavian-miles": "plural",
+			"scandinavian mile":  "unhyphenated",
+			"scandinavian miles": "unhyphenated, plural",
+			"Scandinavian-mile":  "capitalised",
+			"Scandinavian-miles": "capitalised, plural",
+			"Scandinavian mile":  "capitalised, unhyphenated",
+			"Scandinavian miles": "capitalised, unhyphenated, plural",
 		},
 		"", "",
 	},
@@ -759,6 +809,33 @@ var distanceNames = map[string]Unit{
 		},
 		"", "",
 	},
+	"shackle": {
+		0, 0, yardToMetre * 2 * 15, // 15 fathoms
+		distanceFamily,
+		"shackle", "shackle", "shackles",
+		"an imperial measure of distance equal to" +
+			" 15 fathoms." +
+			" It is used to measure the length of" +
+			" a ship's anchor cable. It was defined" +
+			" as 12.5 fathoms before 1949 when the Royal" +
+			" Navy redefined it to be 15 fathoms." +
+			"\n\n" +
+			"Anchor chains" +
+			" were supplied in standard lengths with the lengths" +
+			" joined by shackles and swivel links to overcome" +
+			" twisting and the name of this unit derives from this.",
+		[]Tag{TagImperial, TagNautical},
+		map[string]string{
+			"shackles":          "plural",
+			"shackle of chain":  "alternative",
+			"shackles of chain": "alternative, plural",
+			"shot of chain":     "alternative (American)",
+			"shots of chain":    "alternative (American), plural",
+			"shot":              "alternative (American)",
+			"shots":             "alternative (American), plural",
+		},
+		"", "",
+	},
 	"nautical-mile": {
 		0, 0, nauticalMileToMetre,
 		distanceFamily,
@@ -771,11 +848,17 @@ var distanceNames = map[string]Unit{
 			" 10,000,000/(90*60) or 1851.85 metres." +
 			" In 1929 it was formally defined at the" +
 			" First International Extraordinary Hydrographic Conference" +
-			" to have the value given here.",
+			" to have the value given here. The Royal Navy Hydrographic" +
+			" Charts Department switched to using this value in 1970." +
+			"\n\n" +
+			"See the notes for the metre for a discussion on the" +
+			" equivalence between kilometres and nautical miles.",
 		[]Tag{TagImperial, TagNautical},
 		map[string]string{
-			"nautical mile":  "",
-			"nautical miles": "",
+			"nautical mile":                "",
+			"nautical miles":               "plural",
+			"international nautical mile":  "alternative",
+			"international nautical miles": "alternative, plural",
 		},
 		"", "",
 	},

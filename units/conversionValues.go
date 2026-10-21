@@ -165,3 +165,9 @@ const (
 	mmHgToPascal       = 133.322_387_415
 	torrToPascal       = atmosphereToPascal / 760.0
 )
+
+// acceleration
+
+const (
+	stdGravity = 9.80665 // defined by ISO 80000. Units: m/s²
+)

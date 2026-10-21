@@ -45,14 +45,23 @@ var angleNames = map[string]Unit{
 			" along with the metric system." +
 			" It has 100 degrees to the right angle rather than 90." +
 			" It is a legal unit of measurement in the European Union" +
-			" and in Switzerland. principally used in surveying.",
+			" and in Switzerland. principally used in surveying." +
+			"\n\n" +
+			" Each gradian is divided into 100 centesimal minutes of arc" +
+			" sometimes known as a centigrade which is why" +
+			" Celsius was adopted for degrees of temperature" +
+			" to avoid confusion. Similarly a" +
+			" centesimal second of arc is" +
+			" one hundredth of a centesimal minute.",
 		[]Tag{TagTrig, TagMetric},
 		map[string]string{
-			"gradians": "plural",
-			"gon":      "abbreviation",
-			"gons":     "abbreviation, plural",
-			"grad":     "abbreviation",
-			"grads":    "abbreviation, plural",
+			"gradians":       "plural",
+			"gon":            "abbreviation",
+			"gons":           "abbreviation, plural",
+			"grad":           "abbreviation",
+			"grads":          "abbreviation, plural",
+			"metric degree":  "alternative",
+			"metric degrees": "alternative, plural",
 		},
 		"", "",
 	},

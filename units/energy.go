@@ -327,10 +327,35 @@ var energyNames = map[string]Unit{
 		energyFamily,
 		"Btu", "British thermal unit", "British thermal units",
 		"an imperial measure of energy." +
-			" This uses the ISO 31-4 conversion to Joules",
+			"\n\n" +
+			"This was originally defined as the amount of heat" +
+			" required to raise the temperature of one pound of" +
+			" water by one degree Fahrenheit at a constant pressure" +
+			" of one atmospheric unit." +
+			" This uses the ISO 31-4 conversion to Joules." +
+			"\n\n" +
+			"There are several different definitions that vary slightly" +
+			" using different initial water temperatures etc.. These" +
+			" can vary by up to 0.5%.",
 		[]Tag{TagImperial, TagUScustomary},
 		map[string]string{
-			"Btu": "",
+			"Btu":                   "",
+			"British thermal unit":  "expansion",
+			"British thermal units": "expansion, plural",
+		},
+		"", "",
+	},
+	"MMBTU": {
+		0, 0, btuToJoule * 1e6,
+		energyFamily,
+		"mmBtu",
+		"Million British thermal units", "Million British thermal units",
+		"an imperial measure of energy.",
+		[]Tag{TagImperial, TagUScustomary},
+		map[string]string{
+			"mmBtu":                         "",
+			"MMBtu":                         "alternative prefix",
+			"million British thermal units": "expansion, plural",
 		},
 		"", "",
 	},

@@ -66,6 +66,7 @@ const (
 	Velocity      = "velocity"
 	Speed         = "velocity" // a synonym (ish)
 	Mass          = "mass"
+	Force         = "force"
 	Pressure      = "pressure"
 	Temperature   = "temperature"
 	Angle         = "angle"
@@ -81,6 +82,7 @@ var unitFamilies = map[string]*Family{
 	volumeFamily.name:      volumeFamily,
 	velocityFamily.name:    velocityFamily,
 	massFamily.name:        massFamily,
+	forceFamily.name:       forceFamily,
 	pressureFamily.name:    pressureFamily,
 	temperatureFamily.name: temperatureFamily,
 	angleFamily.name:       angleFamily,
@@ -152,6 +154,7 @@ func init() {
 	volumeFamily.altUnits = volumeNames
 	velocityFamily.altUnits = velocityNames
 	massFamily.altUnits = massNames
+	forceFamily.altUnits = forceNames
 	pressureFamily.altUnits = pressureNames
 	temperatureFamily.altUnits = temperatureNames
 	angleFamily.altUnits = angleNames

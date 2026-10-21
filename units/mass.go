@@ -292,6 +292,25 @@ var massNames = map[string]Unit{
 		"", "",
 	},
 
+	"metric slug": {
+		0, 0, stdGravity * 1000,
+		massFamily,
+		"hyl", "metric slug", "metric slug",
+		"a long obsolete metric measure of mass." +
+			" This is the mass which will accelerate at one metre" +
+			" per second squared under a force of one kilopond." +
+			" It is also known as the Technical Mass Unit (from the German" +
+			" technische Masseneinheit)",
+		[]Tag{TagMetric, TagHist},
+		map[string]string{
+			"hyl":          "",
+			"mug":          "alternative",
+			"TME":          "alternative",
+			"metric slugs": "plural",
+		},
+		"", "",
+	},
+
 	// apothecaries weights
 	"grain": {
 		0, 0, grainToGram,
@@ -501,6 +520,19 @@ var massNames = map[string]Unit{
 		"an imperial measure of mass.",
 		[]Tag{TagUScustomary},
 		map[string]string{},
+		"", "",
+	},
+	"slug": {
+		0, 0, stdGravity * poundToGram / footToMetre,
+		massFamily,
+		"slug", "slug", "slugs",
+		"an imperial measure of mass." +
+			" A mass that is accelerated by one foot per second squared" +
+			" when a net force of a pound is exerted on it.",
+		[]Tag{TagHist},
+		map[string]string{
+			"slugs": "plural",
+		},
 		"", "",
 	},
 

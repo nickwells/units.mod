@@ -860,10 +860,14 @@ var volumeNames = map[string]Unit{
 		0, 0, usFluidOzToCubicMetre * 128 * 42,
 		volumeFamily,
 		"bbl", "barrel of oil", "barrels of oil",
-		"42 US gallons. The abbreviation (bbl) stands for \"blue barrel\"." +
-			" This is so named because in the 19th century" +
-			" the American company. Standard Oil," +
-			" shipped their oil in blue barrels",
+		"42 US gallons or 35 imperial gallons." +
+			" The abbreviation (bbl) is said to stand for \"blue barrel\"." +
+			" It is suggested that" +
+			" this is so named because in the 19th century" +
+			" the American company, Standard Oil," +
+			" shipped their oil in blue barrels." +
+			" However the abbreviation \"bbl\" for barrels predates the" +
+			" US oil industry.",
 		[]Tag{TagUScustomary},
 		map[string]string{
 			"barrel-oil": "alternative",

@@ -109,6 +109,19 @@ var areaNames = map[string]Unit{
 		},
 		"", "",
 	},
+	"square chain": {
+		0, 0, acreToMetre2 * 0.1,
+		areaFamily,
+		"chain\u00B2", "square chain", "square chains",
+		"an imperial measure of area. A tenth of an acre.",
+		[]Tag{TagImperial},
+		map[string]string{
+			"square chains": "plural",
+			"square-chain":  "hyphenated",
+			"square-chains": "hyphenated, plural",
+		},
+		"", "",
+	},
 	"square mile": {
 		0, 0, yard2ToMetre2 * 1760 * 1760,
 		areaFamily,
@@ -149,7 +162,11 @@ var areaNames = map[string]Unit{
 		0, 0, acreToMetre2,
 		areaFamily,
 		"acre", "acre", "acres",
-		"an imperial measure of area.",
+		"an imperial measure of area." +
+			" It is traditionally defined as one chain by one furlong" +
+			" or ten square chains. In the Middle Ages an acre was" +
+			" envisaged as the area that could be ploughed in one" +
+			" day by a yoke of 8 oxen.",
 		[]Tag{TagImperial, TagUScustomary},
 		map[string]string{
 			"acres": "plural",

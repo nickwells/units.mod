@@ -1026,6 +1026,8 @@ var distanceNames = map[string]Unit{
 		map[string]string{},
 		"", "",
 	},
+
+	// science
 	"phoot": {
 		0, 0, lightSecond * 1e-9,
 		distanceFamily,
@@ -1049,6 +1051,35 @@ var distanceNames = map[string]Unit{
 			"mermins-feet":     "alternative, hyphenated, lowercase, plural",
 			"light nanosecond": "alternative",
 			"light foot":       "alternative",
+		},
+		"", "",
+	},
+	"angstrom": {
+		0, 0, 1e-10,
+		distanceFamily,
+		"Å", "ångström", "ångströms",
+		"A tenth of a nanometre." +
+			"\n\n" +
+			"This is commonly used in the natural sciences" +
+			" where it is close to the scales of the observed features." +
+			" For instance the covalent radius of a phosphorus" +
+			" or a sulphur atom is" +
+			" about one ångström and the average size of" +
+			" a water molecule is about 2.3 ångströms." +
+			" The wavelength of visible light" +
+			" ranges between 4000 and 7000 Angstroms." +
+			"\n\n" +
+			"It is named after the Swedish physicist" +
+			" Anders Jonas Ångström (1814-1874).",
+		[]Tag{TagMetric},
+		map[string]string{
+			"angstroms": "plural",
+			"Angstrom":  "capitalised",
+			"Angstroms": "capitalised, plural",
+			"Ångström":  "Swedish spelling",
+			"ångström":  "Swedish spelling, lowercase",
+			"Å":         "unicode Angstrom unit (deprecated)",
+			"Å":         "unicode Latin Capital Letter A with Ring Above",
 		},
 		"", "",
 	},

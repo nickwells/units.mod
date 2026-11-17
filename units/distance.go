@@ -128,6 +128,7 @@ var distanceNames = map[string]Unit{
 			"millimetres": "plural",
 			"millimeter":  "US spelling",         //nolint:misspell
 			"millimeters": "US spelling, plural", //nolint:misspell
+			"mondopoint":  "shoe sizing (ISO 9407:2019)",
 		},
 		"", "",
 	},
@@ -137,10 +138,11 @@ var distanceNames = map[string]Unit{
 		"cm", "centimetre", "centimetres", "a metric measure of distance.",
 		[]Tag{TagSI, TagMetric},
 		map[string]string{
-			"centimetre":  "",
-			"centimetres": "plural",
-			"centimeter":  "US spelling",         //nolint:misspell
-			"centimeters": "US spelling, plural", //nolint:misspell
+			"centimetre":      "",
+			"centimetres":     "plural",
+			"centimeter":      "US spelling",         //nolint:misspell
+			"centimeters":     "US spelling, plural", //nolint:misspell
+			"mondopoint (cm)": "shoe sizing (ISO 9407:2019)",
 		},
 		"", "",
 	},
@@ -252,6 +254,18 @@ var distanceNames = map[string]Unit{
 		"", "",
 	},
 
+	"Paris point": {
+		0, 0, c * 2 / 3,
+		distanceFamily,
+		"Paris point", "Paris point", "Paris points",
+		"a metric measure of length used in continental Europe" +
+			" for shoe sizing. It was invented by French shoemakers" +
+			" in the early 1800's.",
+		[]Tag{TagMetric},
+		map[string]string{},
+		"", "",
+	},
+
 	// Imperial / US
 	"barleycorn": {
 		0, 0, inchToMetre / 3.0,
@@ -259,7 +273,14 @@ var distanceNames = map[string]Unit{
 		"barleycorn", "barleycorn", "barleycorns",
 		"a non-metric UK measure of distance. This was defined in" +
 			" the 'Composition of Yards and Perches' an English" +
-			" statute from between 1266-1303.",
+			" statute from between 1266-1303." +
+			"\n\n" +
+			"It is used for shoe sizing in the UK and US." +
+			" In both the UK and US the shoe size is the length of the" +
+			" last (the foot-shaped template over which the shoe is made)" +
+			" in barleycorns, less some constant." +
+			" In the UK the constant is 23; in the US 22 is" +
+			" subracted for men's shoes and 21 for women's.",
 		[]Tag{TagHist},
 		map[string]string{},
 		"", "",
@@ -645,6 +666,8 @@ var distanceNames = map[string]Unit{
 			"Parisian feet": "expanded, plural",
 			"French foot":   "alternative",
 			"French feet":   "alternative, plural",
+			"pied":          "alternative",
+			"pieds":         "alternative, plural",
 			"pied du roi":   "alternative",
 			"pieds du roi":  "alternative, plural",
 		},
@@ -659,6 +682,10 @@ var distanceNames = map[string]Unit{
 		map[string]string{
 			"French inch":   "alternative",
 			"French inches": "alternative, plural",
+			"pouce-roi":     "alternative",
+			"pouces-roi":    "alternative, plural",
+			"pouce du roi":  "alternative",
+			"pouces du roi": "alternative, plural",
 		},
 		"", "",
 	},

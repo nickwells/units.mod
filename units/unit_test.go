@@ -4,7 +4,7 @@ import (
 	"sort"
 	"testing"
 
-	"github.com/nickwells/testhelper.mod/v2/testhelper"
+	"github.com/nickwells/testhelper.mod/v3/testhelper"
 )
 
 func TestGetUnit(t *testing.T) {
@@ -36,14 +36,14 @@ func TestGetUnit(t *testing.T) {
 			ID:       testhelper.MkID("bad-family"),
 			fName:    badFamilyName,
 			ExpErr:   testhelper.MkExpErr(badFamilyNameErr),
-			ExpPanic: testhelper.MkExpPanic(badFamilyNameErr),
+			ExpPanic: testhelper.MkExpPanicError(badFamilyNameErr),
 		},
 		{
 			ID:       testhelper.MkID("good-family-bad-unit"),
 			fName:    goodFamilyName,
 			uName:    badUnitName,
 			ExpErr:   testhelper.MkExpErr(badUnitNameErr),
-			ExpPanic: testhelper.MkExpPanic(badUnitNameErr),
+			ExpPanic: testhelper.MkExpPanicError(badUnitNameErr),
 		},
 		{
 			ID:    testhelper.MkID("good-family-good-unit"),
@@ -73,11 +73,11 @@ func TestGetUnit(t *testing.T) {
 		testhelper.CheckExpErr(t, err, tc)
 		testhelper.DiffString(t, tc.IDStr(), "", u.alias, tc.expAlias)
 
-		panicked, panicVal := testhelper.PanicSafe(func() {
+		pi := testhelper.PanicSafe(func() {
 			f = GetFamilyOrPanic(tc.fName)
 			u = f.GetUnitOrPanic(tc.uName)
 		})
-		testhelper.CheckExpPanicError(t, panicked, panicVal, tc)
+		testhelper.CheckExpPanic(t, pi, tc)
 	}
 }
 
@@ -257,7 +257,7 @@ func TestUnitInternal(t *testing.T) {
 		}
 
 		sort.Strings(aliases)
-		testhelper.DiffStringSlice(t, tc.IDStr(), "Aliases",
+		testhelper.DiffSliceString(t, tc.IDStr(), "Aliases",
 			aliases, tc.expAliases)
 		testhelper.DiffString(t, tc.IDStr(), "AliasName",
 			u.AliasName(), tc.expAliasName)
@@ -269,7 +269,7 @@ func TestUnitInternal(t *testing.T) {
 			strTags = append(strTags, string(t))
 		}
 
-		testhelper.DiffStringSlice(t, tc.IDStr(), "Tags", strTags, tc.expTags)
+		testhelper.DiffSliceString(t, tc.IDStr(), "Tags", strTags, tc.expTags)
 		testhelper.DiffBool(t, tc.IDStr(), "HasTag",
 			u.HasTag(tc.testTag), tc.expHasTag)
 	}

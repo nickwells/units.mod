@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/nickwells/mathutil.mod/v2/mathutil"
-	"github.com/nickwells/testhelper.mod/v2/testhelper"
+	"github.com/nickwells/testhelper.mod/v3/testhelper"
 )
 
 func TestTemperature(t *testing.T) {

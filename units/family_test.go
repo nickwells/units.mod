@@ -4,7 +4,7 @@ import (
 	"sort"
 	"testing"
 
-	"github.com/nickwells/testhelper.mod/v2/testhelper"
+	"github.com/nickwells/testhelper.mod/v3/testhelper"
 )
 
 // checkFamilyBaseUnit checks the Family Base unit for validity
@@ -100,7 +100,7 @@ func TestGetFamily(t *testing.T) {
 	}{
 		{
 			ID:       testhelper.MkID("bad-name"),
-			ExpPanic: testhelper.MkExpPanic(badFamilyNameErr),
+			ExpPanic: testhelper.MkExpPanicError(badFamilyNameErr),
 			ExpErr:   testhelper.MkExpErr(badFamilyNameErr),
 			name:     badFamilyName,
 		},
@@ -114,10 +114,10 @@ func TestGetFamily(t *testing.T) {
 		_, err := GetFamily(tc.name)
 		testhelper.CheckExpErr(t, err, tc)
 
-		panicked, panicVal := testhelper.PanicSafe(func() {
+		pi := testhelper.PanicSafe(func() {
 			GetFamilyOrPanic(tc.name)
 		})
-		testhelper.CheckExpPanicError(t, panicked, panicVal, tc)
+		testhelper.CheckExpPanic(t, pi, tc)
 	}
 }
 
@@ -178,13 +178,13 @@ func TestFamily(t *testing.T) {
 		names = append(names, tc.f.GetUnitAliases()...)
 		sort.Strings(names)
 		sort.Strings(tc.expNames)
-		testhelper.DiffStringSlice(t, tc.IDStr(), "unit names",
+		testhelper.DiffSliceString(t, tc.IDStr(), "unit names",
 			names, tc.expNames)
 
 		names = tc.f.FamilyAliases()
 		sort.Strings(names)
 		sort.Strings(tc.expFamilyAliases)
-		testhelper.DiffStringSlice(t, tc.IDStr(), "FamilyAliases()",
+		testhelper.DiffSliceString(t, tc.IDStr(), "FamilyAliases()",
 			names, tc.expFamilyAliases)
 
 		testhelper.DiffString(t, tc.IDStr(), "BaseUnitName()",

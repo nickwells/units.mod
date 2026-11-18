@@ -4,7 +4,7 @@ import (
 	"sort"
 	"testing"
 
-	"github.com/nickwells/testhelper.mod/v2/testhelper"
+	"github.com/nickwells/testhelper.mod/v3/testhelper"
 	"github.com/nickwells/units.mod/v2/units"
 )
 
@@ -50,5 +50,5 @@ func TestTagNames(t *testing.T) {
 	actTagNames := units.GetTagNames()
 	sort.Strings(actTagNames)
 
-	testhelper.DiffStringSlice(t, "GetTagNames", "", actTagNames, expTagNames)
+	testhelper.DiffSliceString(t, "GetTagNames", "", actTagNames, expTagNames)
 }
